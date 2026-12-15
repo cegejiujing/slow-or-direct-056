@@ -6,7 +6,7 @@
 <title>吵架先开口还是先沉默？测你慢热还是直球 · 测个究竟</title>
 <meta name="description" content="心动、吵架、日常相处，二十四道小题测你是慢热还是直球，看看你的信封拆没拆。">
 <meta property="og:title" content="吵架先开口还是先沉默？测你慢热还是直球 · 测个究竟">
-<meta property="og:description" content="二十四道小题，测你的升温速度。">
+<meta property="og:description" content="二十四道小题，测你主动开口还是等时机。">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23f3ead6'/%3E%3Ccircle cx='32' cy='32' r='20' fill='none' stroke='%23a84834' stroke-width='4'/%3E%3Cpath d='M32 12v40' stroke='%232c5442' stroke-width='4'/%3E%3C/svg%3E">
 <style>/* cgjj-premium 1.0.0 · MIT-style internal use · procedural assets only */
@@ -362,7 +362,7 @@
 .cg-rite--tear .cg-rite__part::after { display: none; }
 </style>
 <style>
-:root{--cg-paper:#f3ead6;--cg-tooth-strength:.22;--north:#b04030;--south:#8a6a4a;--cg-serif:"Songti SC","STSong","SimSun",serif}
+:root{--theme:#7a6f5e;--theme-soft:#f3ead6;--cg-paper:#f3ead6;--cg-tooth-strength:.22;--north:#b04030;--south:#8a6a4a;--cg-serif:"Songti SC","STSong","SimSun",serif}
 *{box-sizing:border-box}body{margin:0;font-family:"PingFang SC","Microsoft YaHei",sans-serif;color:var(--cg-ink,#2b2620)}
 .wrap{max-width:560px;margin:0 auto;padding:24px 24px 48px;min-height:100vh}
 .brand{display:flex;justify-content:space-between;align-items:center;font-size:13px;letter-spacing:.3em;color:#7a6f5e}
@@ -385,6 +385,20 @@ h1{font-family:var(--cg-serif);font-size:34px;line-height:1.35;margin:28px 0 12p
 .pin{position:absolute;top:-9px;width:3px;height:30px;background:#2b2620}
 .pin:after{content:"你";position:absolute;top:-24px;left:-7px;font-size:13px;font-weight:700}
 .ends{display:flex;justify-content:space-between;font-size:13px;color:#7a6f5e;margin-top:8px}
+
+.honor{display:inline-block;background:var(--theme-soft);color:var(--theme);border:1px solid var(--theme);border-radius:999px;padding:6px 16px;font-weight:700;letter-spacing:.1em;margin:2px 0 10px;font-size:15px}
+.rname{border-left:6px solid var(--theme);padding-left:14px}
+#result .dim{color:var(--theme)}
+.contrast{border-left:4px solid var(--theme);background:var(--theme-soft);padding:12px 16px;line-height:1.8;margin:16px 0;font-size:15px}
+.pair{display:flex;gap:12px;margin:16px 0}
+.pair>div{flex:1;border:1px solid #d8cbb2;padding:12px 14px;line-height:1.7;font-size:14px;background:rgba(255,255,255,.35)}
+.pair b{display:block;color:var(--theme);letter-spacing:.2em;margin-bottom:6px;font-size:13px}
+.sharebox{border:1px dashed var(--theme);background:var(--theme-soft);padding:16px;margin:16px 0;line-height:1.8}
+.sharebox .lab{font-size:12px;letter-spacing:.3em;color:var(--theme)}
+.sharebox .quote{font-family:var(--cg-serif);font-size:20px;line-height:1.6;margin:6px 0}
+.sharebox .ask{font-size:15px;color:#5d5344}
+#copyShare{margin-top:10px}
+@media(max-width:400px){.pair{flex-direction:column}}
 canvas{width:100%;border:1px solid #d8cbb2;margin:16px 0}
 .hidden{display:none}
 progress{width:100%}
@@ -395,7 +409,7 @@ progress{width:100%}
 <div class="brand"><span>测个究竟</span><span>没寄出的信</span></div>
 <section id="cover">
 <h1>吵架先开口还是先沉默？<br>测你慢热还是直球</h1>
-<p class="sub">喜欢一个人，你藏得住吗？二十四道小题，测你的升温速度——看看那封写好的信，你到底寄没寄出去。</p>
+<p class="sub">喜欢一个人，你是主动开口还是等时机？情绪是往外冒，还是先收住？二十四道小题，看看那封写好的信，你到底寄没寄出去。</p>
 <img class="cover" src="assets/cover.webp" alt="信封与邮筒插画">
 <button class="cg-cta" id="start">拆开这封信</button>
 <p class="meta">答题进度只暂存在本机浏览器，可随时清除；不收集任何数据。</p>
@@ -409,10 +423,13 @@ progress{width:100%}
 <section id="result" class="hidden">
 <p class="dim">你的信封状态</p>
 <img class="cover" id="rimg" alt="结果插画">
-<h2 class="rname" id="rname"></h2><p class="rtag" id="rtag"></p>
+<h2 class="rname" id="rname"></h2><p class="honor" id="honor"></p><p class="rtag" id="rtag"></p>
 <div class="scale"><div class="bar"><div class="pin" id="pin"></div></div>
-<div class="ends"><span>慢热</span><span>升温速度</span><span>直球</span></div></div>
+<div class="ends"><span>等时机</span><span>开口启动</span><span>主动开口</span></div></div>
 <p class="rlong" id="rlong"></p><p class="subtag" id="subtag"></p>
+<p class="contrast" id="contrast"></p>
+<div class="pair"><div><b>最合拍</b><span id="match"></span></div><div><b>最不对付</b><span id="mismatch"></span></div></div>
+<div class="sharebox"><p class="lab">转发金句</p><p class="quote" id="quote"></p><p class="ask" id="ask"></p><button class="link" id="copyShare">复制金句和问题</button></div>
 <canvas id="card" width="900" height="1200"></canvas>
 <button class="cg-cta" id="save">保存分享卡</button>
 <div class="nav"><button class="cg-cta cg-cta--line" id="again">再测一次</button></div>
@@ -635,7 +652,7 @@ progress{width:100%}
 })(typeof window !== "undefined" ? window : globalThis);
 </script>
 <script>
-const DATA={"questions": [{"dim": "心动表达", "q": "心动了，你会？", "opts": [{"t": "直接约出来见面", "s": 2, "e": 2}, {"t": "找个正事聊起来", "s": 1, "e": -1}, {"t": "默默关注动态", "s": -2, "e": -2}, {"t": "制造偶遇的机会", "s": -1, "e": 1}]}, {"dim": "心动表达", "q": "喜欢一个人，藏得住吗？", "opts": [{"t": "藏不住，眼神出卖", "s": 2, "e": 2}, {"t": "嘴上不说，行动明显", "s": -1, "e": 2}, {"t": "藏得严严实实", "s": -2, "e": -2}, {"t": "心里有数，面上淡定", "s": 1, "e": -2}]}, {"dim": "心动表达", "q": "表白这件事，你？", "opts": [{"t": "找个日子直接说", "s": 2, "e": 2}, {"t": "写封信递过去", "s": 1, "e": -1}, {"t": "等对方先开口", "s": -2, "e": -2}, {"t": "暗示到对方懂", "s": -1, "e": 1}]}, {"dim": "心动表达", "q": "对方夸你一句，你？", "opts": [{"t": "当场笑出声回夸", "s": 2, "e": 2}, {"t": "心里乐，面上稳", "s": 1, "e": -1}, {"t": "脸红半天说不出话", "s": -1, "e": 1}, {"t": "淡淡说声谢谢", "s": -2, "e": -2}]}, {"dim": "心动表达", "q": "暧昧期聊天，你？", "opts": [{"t": "有话直说不绕弯", "s": 2, "e": 1}, {"t": "天天找话题，聊得热络", "s": -1, "e": 2}, {"t": "等对方先发，自己秒回", "s": -2, "e": -2}, {"t": "回复不快，但句句走心", "s": 1, "e": -1}]}, {"dim": "心动表达", "q": "想送对方礼物，你？", "opts": [{"t": "当场问，顺手就买", "s": 2, "e": 2}, {"t": "精心挑了，找机会送", "s": -1, "e": 2}, {"t": "直接递过去，不多解释", "s": 2, "e": -1}, {"t": "想了很久没送出", "s": -2, "e": -2}]}, {"dim": "心动表达", "q": "对方和别人走得近，你？", "opts": [{"t": "直接问清楚关系", "s": 2, "e": 2}, {"t": "默默观察，不动声色", "s": -2, "e": -2}, {"t": "故意冷淡一下", "s": -2, "e": 1}, {"t": "平静地把话说开", "s": 2, "e": -2}]}, {"dim": "心动表达", "q": "确定关系那一刻，你？", "opts": [{"t": "当场官宣发朋友圈", "s": 2, "e": 2}, {"t": "先告诉亲近朋友，慢慢公开", "s": -1, "e": 1}, {"t": "不官宣，但坦然承认", "s": 2, "e": -2}, {"t": "等稳定了再说", "s": -2, "e": -1}]}, {"dim": "冲突处理", "q": "吵架后谁先开口？", "opts": [{"t": "我，先说先好", "s": 2, "e": 2}, {"t": "看谁错谁开口", "s": 1, "e": -1}, {"t": "冷几天再说", "s": -2, "e": -2}, {"t": "发个表情试探", "s": -1, "e": 1}]}, {"dim": "冲突处理", "q": "对方惹你生气，你？", "opts": [{"t": "当场说出来", "s": 2, "e": 2}, {"t": "冷静了再谈", "s": 1, "e": -2}, {"t": "生闷气不说话", "s": -2, "e": -1}, {"t": "阴阳怪气两句", "s": -1, "e": 2}]}, {"dim": "冲突处理", "q": "被误会了，你？", "opts": [{"t": "马上解释清楚", "s": 2, "e": 1}, {"t": "等情绪过了，条理清楚地说", "s": 2, "e": -2}, {"t": "懒得解释，随他想", "s": -2, "e": -2}, {"t": "委屈得想哭，又说不出口", "s": -1, "e": 2}]}, {"dim": "冲突处理", "q": "冷战时你心里在？", "opts": [{"t": "憋不住，马上想和好", "s": 2, "e": 2}, {"t": "想和好，又拉不下脸", "s": -1, "e": 1}, {"t": "越想越气，忍不住翻旧账", "s": -2, "e": 2}, {"t": "先冷静，明天理性谈", "s": 2, "e": -2}]}, {"dim": "冲突处理", "q": "道歉这件事，你？", "opts": [{"t": "错了就痛快认", "s": 2, "e": 1}, {"t": "用行动弥补", "s": 1, "e": -2}, {"t": "嘴硬心软不认错", "s": -2, "e": -1}, {"t": "撒个娇就过去了", "s": -1, "e": 2}]}, {"dim": "冲突处理", "q": "纪念日被忘了，你？", "opts": [{"t": "当场提醒他", "s": 2, "e": 2}, {"t": "暗示一下看反应", "s": -1, "e": 1}, {"t": "记在心里扣分", "s": -2, "e": -2}, {"t": "自己补个仪式感", "s": 1, "e": -1}]}, {"dim": "冲突处理", "q": "意见不合时，你？", "opts": [{"t": "摆事实讲道理", "s": 2, "e": -1}, {"t": "情绪先上头", "s": 1, "e": 2}, {"t": "先退一步再说", "s": -1, "e": -2}, {"t": "沉默半天，突然爆发", "s": -2, "e": 2}]}, {"dim": "冲突处理", "q": "吵完架的当晚，你？", "opts": [{"t": "必须说开才睡", "s": 2, "e": 2}, {"t": "发长消息，条条讲理", "s": 2, "e": -1}, {"t": "先睡，明天心平气和谈", "s": 1, "e": -2}, {"t": "睡不着，想发消息又删掉", "s": -2, "e": 1}]}, {"dim": "日常相处", "q": "想对方了，你？", "opts": [{"t": "马上说想你了", "s": 2, "e": 2}, {"t": "发个表情包，试探一下", "s": -1, "e": 1}, {"t": "忍住，等他找我", "s": -2, "e": -2}, {"t": "找个正事，顺便聊两句", "s": 2, "e": -1}]}, {"dim": "日常相处", "q": "刚在一起，你多黏人？", "opts": [{"t": "天天想见面", "s": 2, "e": 2}, {"t": "想天天见，但忍住隔天", "s": -1, "e": 2}, {"t": "周末见，见面很投入", "s": 1, "e": -1}, {"t": "各忙各的也安心", "s": -2, "e": -2}]}, {"dim": "日常相处", "q": "报备行踪这件事，你？", "opts": [{"t": "主动报备，简洁明了", "s": 2, "e": -1}, {"t": "不报备，但动态全公开", "s": -1, "e": 2}, {"t": "恨不得直播日常", "s": 2, "e": 2}, {"t": "觉得没必要，各自安心", "s": -2, "e": -2}]}, {"dim": "日常相处", "q": "节日仪式感，你？", "opts": [{"t": "提前很久策划惊喜", "s": -1, "e": 2}, {"t": "简单吃顿饭，提前订好", "s": 2, "e": -1}, {"t": "大张旗鼓秀恩爱", "s": 2, "e": 2}, {"t": "日子平淡过也行", "s": -2, "e": -2}]}, {"dim": "日常相处", "q": "对方情绪低落，你？", "opts": [{"t": "立刻陪在身边，话不多", "s": 2, "e": -2}, {"t": "默默做好后勤，不多问", "s": -2, "e": -2}, {"t": "想逗他开心，又怕说错话", "s": -1, "e": 2}, {"t": "先问一句：需要我陪吗", "s": 2, "e": 1}]}, {"dim": "日常相处", "q": "情话这件事，你？", "opts": [{"t": "张口就来不害臊", "s": 2, "e": 2}, {"t": "特定时刻才说，句句认真", "s": 1, "e": -2}, {"t": "打死说不出口", "s": -2, "e": -2}, {"t": "写下来，写得比说热烈", "s": -1, "e": 2}]}, {"dim": "日常相处", "q": "异地时你靠什么维系？", "opts": [{"t": "每天视频聊天", "s": 2, "e": 2}, {"t": "分享日常碎片，攒着发", "s": -1, "e": 2}, {"t": "攒着见面再说，平时简洁", "s": 2, "e": -1}, {"t": "默默倒数，不常挂嘴边", "s": -2, "e": -2}]}, {"dim": "日常相处", "q": "爱意表达的频率是？", "opts": [{"t": "天天挂在嘴边", "s": 2, "e": 2}, {"t": "想起来就表达，攒着一起说", "s": -1, "e": 2}, {"t": "重要时刻才表达，但很郑重", "s": 2, "e": -1}, {"t": "都在行动里了", "s": -2, "e": -2}]}], "results": [{"name": "直球热烈型", "tag": "喜欢就说、想念就找，爱意从不隔夜。", "img": "assets/result-direct-hot.webp", "long": "你的喜欢是明火：心动了就约，想念了就说，吵架了先开口。别人还在打草稿，你已经把话说完了。你的热情不玩猜谜游戏，跟你谈恋爱最大的好处是——永远不用猜。你的信从来不封口，写完就寄，寄完就等回音。唯一要留意的是，对方偶尔也需要一点呼吸的空间，你的火太旺时，记得留一扇窗。", "letter": "你的信：拆开的，字迹热烈，一气呵成。", "share": "喜欢就说，爱意从不隔夜。"}, {"name": "直球克制型", "tag": "话说得明白，但分寸感极强，不黏人不失控。", "img": "assets/result-direct-calm.webp", "long": "你是恋爱里的清醒派：该表白时不扭捏，该沟通时不冷战，但从不黏人、从不失控。你的直球打得有分寸，话说三分留七分，句句到位又不逼人。跟你相处很省心，因为问题从来不过夜，情绪也从不绑架人。你的信写得工整，封口干脆，寄出之前还检查过一遍错别字。", "letter": "你的信：拆开的，字迹工整，分寸极好。", "share": "话说明白，分寸极强。"}, {"name": "慢热深情型", "tag": "开口慢，认定了就是长情，越相处越热。", "img": "assets/result-slow-deep.webp", "long": "你的心动是慢火炖汤：初识时话不多，表白要酝酿很久，可一旦认定了，温度只升不降。你不擅长甜言蜜语，却记得对方随口提过的小事；你不搞大张旗鼓的惊喜，却在每个平常日子里稳稳在场。跟你谈恋爱，前期需要耐心，后期全是回甘。你的信写了很久才寄出，但每一句都是真的。", "letter": "你的信：封好的，写了很久，句句是真。", "share": "开口慢，认定了就是长情。"}, {"name": "慢热闷骚型", "tag": "心里翻江倒海，表面风平浪静，全靠对方猜。", "img": "assets/result-slow-quiet.webp", "long": "先抱抱你——你的心里明明翻江倒海，表面却风平浪静。想对方想了一整天，消息框打了删、删了打，最后发出去一句「在干嘛」。你不是不在乎，是太在乎，在乎到怕说错、怕打扰、怕显得廉价。你的深情全藏在细节里：记得他的口味、他的忌口、他说过的话。只是啊，对方不是读心专家，偶尔把信封打开一条缝，漏一点光出去，好吗？", "letter": "你的信：封得严严实实，还没寄出。", "share": "心里翻江倒海，表面风平浪静。"}], "keySpeed": [0, 2, 8, 16], "keyExpose": [1, 5, 17, 21], "minSpeed": -48, "maxSpeed": 48};
+const DATA={"questions": [{"dim": "心动表达", "q": "聚会上对一个人忽然心动，散场后你会？", "opts": [{"t": "默默关注他的动态", "s": -2, "e": -2}, {"t": "直接约他出来见面", "s": 2, "e": 2}, {"t": "找个正事和他聊起来", "s": 2, "e": -1}, {"t": "想办法制造偶遇的机会", "s": -1, "e": 2}]}, {"dim": "心动表达", "q": "三个人一起喝奶茶，他刚起身去洗手间，朋友就凑过来问：你是不是喜欢他？你手里的吸管还咬着，第一反应是？", "opts": [{"t": "笑着反问：有这么明显吗？", "s": 0, "e": 1}, {"t": "继续喝奶茶，顺手把话题岔开", "s": -1, "e": -2}, {"t": "忍不住笑出来，索性承认", "s": 1, "e": 2}, {"t": "先不答，等只剩你和他时再跟他说", "s": -1, "e": -1}]}, {"dim": "心动表达", "q": "喜欢了好一阵，表白这件事你打算怎么推进？", "opts": [{"t": "等对方先开口", "s": -2, "e": -2}, {"t": "写封信递过去", "s": 2, "e": -1}, {"t": "找个日子直接说", "s": 2, "e": 2}, {"t": "一点点暗示到对方懂", "s": -1, "e": 2}]}, {"dim": "心动表达", "q": "对方当面夸了你一句，你当时的反应是？", "opts": [{"t": "心里乐开花，面上稳得住", "s": 0, "e": -1}, {"t": "脸一下红了，说不出话", "s": 0, "e": 2}, {"t": "当场笑出声，还夸回去", "s": 1, "e": 2}, {"t": "淡淡说声谢谢", "s": 0, "e": -2}]}, {"dim": "心动表达", "q": "暧昧期每天聊天，你更像哪一种状态？", "opts": [{"t": "等对方先发，自己秒回聊得热络", "s": -2, "e": 1}, {"t": "主动发消息，聊的多是正事", "s": 2, "e": -2}, {"t": "回复不快，但句句走心", "s": -1, "e": 0}, {"t": "天天找话题，什么都想分享", "s": 2, "e": 2}]}, {"dim": "心动表达", "q": "逛街看到一样东西很适合对方，你会？", "opts": [{"t": "精心挑了，找机会送出去", "s": -1, "e": 2}, {"t": "当场问他喜不喜欢，顺手买下", "s": 2, "e": 2}, {"t": "想了很久，最后没送出", "s": -2, "e": -2}, {"t": "直接递过去，不多解释", "s": 2, "e": -2}]}, {"dim": "心动表达", "q": "发现对方和别人走得有点近，你会？", "opts": [{"t": "故意冷淡一下，看他反应", "s": -2, "e": 2}, {"t": "直接问清楚是什么关系", "s": 2, "e": 2}, {"t": "平静地把话说开", "s": 2, "e": -2}, {"t": "默默观察，不动声色", "s": -2, "e": -2}]}, {"dim": "心动表达", "q": "确定关系的那一刻，你公开的方式是？", "opts": [{"t": "不官宣，但坦然承认", "s": 1, "e": -2}, {"t": "当场发朋友圈官宣", "s": 2, "e": 2}, {"t": "等稳定了再说", "s": -2, "e": -2}, {"t": "先告诉亲近朋友，慢慢公开", "s": -1, "e": 2}]}, {"dim": "冲突处理", "q": "和对方吵了一架，冷静下来后谁先开口？", "opts": [{"t": "等他先开口，但脸色全写在脸上", "s": -2, "e": 2}, {"t": "冷几天再说", "s": -2, "e": -2}, {"t": "我先发消息，约个时间平静谈", "s": 2, "e": -2}, {"t": "我先说，先说先好", "s": 2, "e": 2}]}, {"dim": "冲突处理", "q": "对方一句话惹你生气了，你当场会？", "opts": [{"t": "先忍住，冷静下来了再谈", "s": -1, "e": -2}, {"t": "阴阳怪气回两句", "s": 1, "e": 2}, {"t": "当场平静指出这句让我不舒服", "s": 2, "e": -1}, {"t": "生闷气，不说话", "s": -2, "e": -1}]}, {"dim": "冲突处理", "q": "被对方误会了，心里委屈，你通常会？", "opts": [{"t": "委屈得想哭，又说不出口", "s": -1, "e": 2}, {"t": "马上解释清楚", "s": 2, "e": 1}, {"t": "懒得解释，随他怎么想", "s": -2, "e": -2}, {"t": "等情绪过了，条理清楚地说", "s": -1, "e": -1}]}, {"dim": "冲突处理", "q": "冷战的那几个小时，你心里在想什么？", "opts": [{"t": "先发一句明天聊，再冷静", "s": 2, "e": -2}, {"t": "等他来哄，越等越委屈", "s": -2, "e": 2}, {"t": "憋不住，马上想和好", "s": 2, "e": 2}, {"t": "想和好，又拉不下脸", "s": -2, "e": 0}]}, {"dim": "冲突处理", "q": "发现确实是自己错了，道歉这件事你？", "opts": [{"t": "嘴硬心软，就是不认错", "s": -2, "e": -1}, {"t": "错了就痛快认", "s": 2, "e": 1}, {"t": "撒个娇就过去了", "s": 1, "e": 2}, {"t": "不说对不起，用行动弥补", "s": 1, "e": -2}]}, {"dim": "冲突处理", "q": "纪念日对方忘了，一整天没提，你会？", "opts": [{"t": "记在心里，默默扣分", "s": -2, "e": -2}, {"t": "当场提醒他", "s": 2, "e": 2}, {"t": "平静地提醒他，顺便订好餐厅", "s": 2, "e": -1}, {"t": "暗示一下，看他反应", "s": -1, "e": 2}]}, {"dim": "冲突处理", "q": "两个人意见不合，聊着聊着有点上头，你会？", "opts": [{"t": "情绪先上头，话赶话", "s": 1, "e": 2}, {"t": "先退一步再说", "s": -1, "e": -2}, {"t": "沉默半天，突然爆发", "s": -2, "e": 2}, {"t": "摆事实，讲道理", "s": 2, "e": -1}]}, {"dim": "冲突处理", "q": "吵完架的那个晚上，临睡前你通常会？", "opts": [{"t": "先睡，明天心平气和谈", "s": -2, "e": -2}, {"t": "睡不着，消息打了又删", "s": -2, "e": 1}, {"t": "必须说开才睡得着", "s": 2, "e": 2}, {"t": "发一条长消息，条条讲理", "s": 2, "e": -1}]}, {"dim": "日常相处", "q": "忙了一天忽然很想对方，你会怎么做？", "opts": [{"t": "忍住，等他先找我", "s": -2, "e": -2}, {"t": "马上发消息说想你了", "s": 2, "e": 2}, {"t": "找个正事，顺便聊两句", "s": 2, "e": -1}, {"t": "发条动态，等他看见", "s": -2, "e": 2}]}, {"dim": "日常相处", "q": "刚在一起的第一个周末，你通常怎么安排？", "opts": [{"t": "等他约，自己先把时间空出来", "s": -1, "e": 1}, {"t": "各忙各的，晚上聊聊就好", "s": -1, "e": -1}, {"t": "周六一早就约他出来", "s": 2, "e": 2}, {"t": "提前订好见面的地方，发给他", "s": 1, "e": -1}]}, {"dim": "日常相处", "q": "出差三天，晚上回到酒店你通常会？", "opts": [{"t": "把一天的照片全发过去", "s": 2, "e": 2}, {"t": "各自安心，不发也不等", "s": -2, "e": -2}, {"t": "发一句到了、晚安，简洁明了", "s": 2, "e": -2}, {"t": "不报备，但动态全公开", "s": -1, "e": 2}]}, {"dim": "日常相处", "q": "节日快到了，仪式感这件事你通常？", "opts": [{"t": "简单吃顿饭，提前订好", "s": 1, "e": -2}, {"t": "日子平淡过也行", "s": -1, "e": -2}, {"t": "提前很久策划惊喜", "s": 0, "e": 2}, {"t": "大张旗鼓，秀个恩爱", "s": 2, "e": 2}]}, {"dim": "日常相处", "q": "对方情绪低落，话明显变少了，你会？", "opts": [{"t": "默默做好后勤，不多问", "s": 0, "e": -2}, {"t": "先问一句：需要我陪吗", "s": 1, "e": 1}, {"t": "想逗他开心，又怕说错话", "s": -1, "e": 1}, {"t": "立刻陪在身边，话不多", "s": 1, "e": -2}]}, {"dim": "日常相处", "q": "对方睡前发来一句今天特别想你，你会？", "opts": [{"t": "假装没看见，明天再回", "s": -2, "e": -1}, {"t": "马上回一串语音", "s": 1, "e": 2}, {"t": "回一句我也是，就睡了", "s": 0, "e": -2}, {"t": "笑着回：有多想，说来听听", "s": 1, "e": 1}]}, {"dim": "日常相处", "q": "异地分隔两地时，你靠什么维系感情？", "opts": [{"t": "分享日常碎片，攒着一起发", "s": -1, "e": 2}, {"t": "每天视频聊天", "s": 2, "e": 2}, {"t": "每天发一句晚安，话不多", "s": 2, "e": -2}, {"t": "攒着见面再说，平时简洁", "s": -2, "e": -1}]}, {"dim": "日常相处", "q": "对方出门后，你发现桌上留了一张写着记得吃饭的小纸条，你会？", "opts": [{"t": "收进抽屉，晚上给他做顿好吃的", "s": -1, "e": -1}, {"t": "拍照发过去，说一句收到了", "s": 1, "e": -2}, {"t": "马上发语音，说今天被他可爱到了", "s": 2, "e": 2}, {"t": "留着纸条，下次偷偷写一张塞进他的包里", "s": -1, "e": 2}]}], "results": [{"name": "主动热烈型", "honor": "明火派", "theme": "#b04030", "soft": "#f8eae4", "tag": "喜欢更愿意说出口，想念也常主动找，话不爱隔夜。", "img": "assets/result-direct-hot.webp", "long": "朋友说你谈恋爱最大的好处，是比较不用猜：心动了你更愿意约，想念了你常主动发消息，纪念日被忘了你也倾向于当场提醒。别人还在打草稿，你往往已经先把话说出口了。你的热情不爱玩猜谜游戏，信写完更愿意早点寄，寄完就等回音。唯一要留意的是，对方偶尔也需要一点呼吸的空间——火太旺时，记得留一扇窗。", "letter": "你的信：拆开的，字迹热烈，写得痛快。", "contrast": "喜欢更愿意说、想念常主动找，草稿还没打完，消息常常已经发出去了。", "match": "慢热深情型——一个负责点火，一个负责保温。", "mismatch": "另一个主动热烈型——两把火，谁都更想先把话说完。", "quote": "我的喜欢，不爱隔夜。", "ask": "你是秒回派，还是打了删、删了打派？说说你上次的经历。", "share": "我的喜欢，不爱隔夜。"}, {"name": "主动克制型", "honor": "清醒派", "theme": "#c07a3a", "soft": "#f8f0e2", "tag": "话说得明白，分寸也留得住。", "img": "assets/result-direct-calm.webp", "long": "你是恋爱里的清醒派：该表白时不扭捏，该沟通时不冷战。被误会了你条理清楚地说；吵完架你不一定非要在今晚把所有问题谈完，但通常会先让对方知道，这件事你没有打算逃开——哪怕只说一句「我现在有点乱，明天我们好好聊」，也比让彼此猜一晚上舒服。喜欢一个人，你也习惯给彼此留一点自己的时间。你的信写得工整，寄出之前还愿意多看一遍。", "letter": "你的信：拆开的，字迹工整，分寸极好。", "contrast": "该表白不扭捏，该沟通不冷战，话说三分，尽量说到位。", "match": "慢热含蓄型——你负责把话说开，他负责把心交出来。", "mismatch": "主动热烈型——他嫌你太稳，你嫌他太满。", "quote": "我有话直说，但不爱把人逼到墙角。", "ask": "你觉得直说和留白，哪个更难？举个例子。", "share": "我有话直说，但不爱把人逼到墙角。"}, {"name": "慢热深情型", "honor": "慢炖派", "theme": "#5a6e9a", "soft": "#e9edf6", "tag": "开口慢半拍，认定了，热情更容易往外冒。", "img": "assets/result-slow-deep.webp", "long": "你刚喜欢上一个人的时候，能把一句普通的问候琢磨半天，朋友都替你着急。可一旦确认对方也喜欢你，藏了很久的热情就更容易往外冒：以前连晚安都要找个理由，现在路过一家好吃的小店，都想拍给他看；以前消息打了删、删了打，现在更愿意分享日常小事。你最明显的变化，是从怕打扰，变成很多小事都想和他分享——慢的是启动，热的是后面。", "letter": "你的信：封好的，写了很久，寄出后一封接一封。", "contrast": "开口慢半拍，认定了就更愿意分享，越相处越热。", "match": "主动热烈型——一个点火，一个保温，挺合拍。", "mismatch": "慢热含蓄型——两个人都在等对方先开口。", "quote": "我慢热不是没感觉，是在认真加热。", "ask": "你最长的一次心动，酝酿了多久才开口？", "share": "我慢热不是没感觉，是在认真加热。"}, {"name": "慢热含蓄型", "honor": "封口派", "theme": "#7a5e8a", "soft": "#f1eaf5", "tag": "想说的话，常常换成了分享和行动。", "img": "assets/result-slow-quiet.webp", "long": "你想一个人的时候，聊天框可能已经打开了三次。第一遍打了「想你了」，第二遍改成「忙什么呢」，最后发出去一张今天遇到的小猫。你习惯把喜欢藏在分享里，把关心放进那些顺手做的小事里：愿意留意他的口味、他的忌口、他随口提过的话。只是有时候，你以为自己表现得够明显了，对方却还在认真猜那张猫图是什么意思。", "letter": "你的信：封得严严实实，还没寄出。", "contrast": "心里翻江倒海，消息框打了删、删了打，最后发一句「在干嘛」。", "match": "主动克制型——他把话说开，你把心交出来。", "mismatch": "另一个慢热含蓄型——两封信，都还没寄出。", "quote": "我发给你的那些日常，不少都叫想你。", "ask": "你手机里有没有一条打了没发的消息？写的什么？", "share": "我发给你的那些日常，不少都叫想你。"}], "keySpeed": [0, 2, 8, 16], "keyExpose": [1, 3, 21, 23], "minSpeed": -41, "maxSpeed": 44, "minExpose": -47, "maxExpose": 47, "tiers": [0.2, 0.4]};
 const KEY="slow-direct-progress-v1";
 let ans=JSON.parse(localStorage.getItem(KEY)||"[]");
 let i=Math.min(ans.length,23);
@@ -657,16 +674,26 @@ function render(){
  });
  $("prev").disabled=i===0;
 }
-function decide(t,k){if(t>2)return 1;if(t<-2)return -1;if(k>0)return 1;if(k<0)return -1;return t>=0?1:-1}
+// 零分裁决(第四轮,取消默认判正):轴总分符号优先;恰为0看该轴4道定性题分和;仍为0看票数倾向(正分答案数-负分答案数);仍为0用答题哈希兜底(FNV-1a,salt启动=1/情感表达强度=2,偶数判正、奇数判负)。
+function hashSign(salt){let x=2166136261;ans.forEach(a=>{x=Math.imul(x^a,16777619)>>>0});return ((x^Math.imul(salt,2654435761))>>>0)%2===0?1:-1}
+function decideInfo(t,k,v,salt){if(t>0)return{s:1,stage:0};if(t<0)return{s:-1,stage:0};if(k>0)return{s:1,stage:1};if(k<0)return{s:-1,stage:1};if(v>0)return{s:1,stage:2};if(v<0)return{s:-1,stage:2};return{s:hashSign(salt),stage:3}}
 function finish(){
  let sp=0,ex=0;
  ans.forEach((a,j)=>{const o=DATA.questions[j].opts[a];sp+=o.s;ex+=o.e});
  const ks=DATA.keySpeed.reduce((t,j)=>t+DATA.questions[j].opts[ans[j]].s,0);
  const ke=DATA.keyExpose.reduce((t,j)=>t+DATA.questions[j].opts[ans[j]].e,0);
+ const vs=ans.reduce((t,a,j)=>t+Math.sign(DATA.questions[j].opts[a].s),0);
+ const ve=ans.reduce((t,a,j)=>t+Math.sign(DATA.questions[j].opts[a].e),0);
+ const ds=decideInfo(sp,ks,vs,1),de=decideInfo(ex,ke,ve,2);
  const map={"1,1":0,"1,-1":1,"-1,1":2,"-1,-1":3};
- const r=DATA.results[map[decide(sp,ks)+","+decide(ex,ke)]];
+ const r=DATA.results[map[ds.s+","+de.s]];
+ const midStage=Math.max(sp===0?ds.stage:0,ex===0?de.stage:0);
+ const midNote=(sp===0||ex===0)?(midStage>=3?" 你有一轴正好落在中间、倾向也完全打平，这次按固定规则归到这一型。":" 你有一轴正好落在中间，这次按更细的倾向归类。"):"";
  $("rimg").src=r.img;$("rname").textContent=r.name;$("rtag").textContent=r.tag;
- $("rlong").textContent=r.long;$("subtag").textContent=r.letter;
+ $("rlong").textContent=r.long;$("subtag").textContent=r.letter+"（情感表达强度："+(de.s>0?"外露，情绪容易被看见":"克制内收，情绪先收住")+"）"+midNote;
+ const strength=(Math.abs(sp)/Math.max(Math.abs(DATA.minSpeed),DATA.maxSpeed)+Math.abs(ex)/Math.max(Math.abs(DATA.minExpose),DATA.maxExpose))/2;
+ const tier=strength>=DATA.tiers[1]?"浓度拉满":strength>=DATA.tiers[0]?"浓度正好":"浓度微醺";
+ fillExtra(r,"组合称号 · "+r.honor+" · "+tier);
  const pct=Math.max(2,Math.min(98,(sp-DATA.minSpeed)/(DATA.maxSpeed-DATA.minSpeed)*100));
  $("pin").style.left=pct+"%";
  show("result");
@@ -675,19 +702,41 @@ function finish(){
  }
  drawCard(r,sp);
 }
+
+let honorLabel="",copyText="";
+function fillExtra(r,honorText){
+ document.documentElement.style.setProperty("--theme",r.theme);
+ document.documentElement.style.setProperty("--theme-soft",r.soft);
+ honorLabel=honorText||("称号 · "+r.honor);
+ $("honor").textContent=honorLabel;
+ $("contrast").textContent=r.contrast;
+ $("match").textContent=r.match;$("mismatch").textContent=r.mismatch;
+ $("quote").textContent=r.quote;$("ask").textContent=r.ask;
+ copyText=r.quote+" "+r.ask;
+}
+function wrapText(x,text,cx,y,maxW,lh){
+ let line="",yy=y;
+ for(const ch of text){
+  if(x.measureText(line+ch).width>maxW&&line){x.fillText(line,cx,yy);line=ch;yy+=lh}
+  else line+=ch;
+ }
+ if(line)x.fillText(line,cx,yy);
+ return yy;
+}
 function drawCard(r,total){
  const c=$("card"),x=c.getContext("2d");
  x.fillStyle="#f3ead6";x.fillRect(0,0,900,1200);
- x.strokeStyle="#b04030";x.lineWidth=3;x.strokeRect(36,36,828,1128);
+ x.strokeStyle=r.theme;x.lineWidth=3;x.strokeRect(36,36,828,1128);
  x.fillStyle="#2b2620";x.textAlign="center";
  x.font="28px sans-serif";x.fillText("测 个 究 竟",450,110);
- x.font="bold 64px serif";x.fillText(r.name,450,300);
- x.font="32px sans-serif";x.fillText(r.share,450,380);
+ x.font="bold 64px serif";x.fillText(r.name,450,270);
+ x.font="bold 34px sans-serif";x.fillStyle=r.theme;x.fillText(honorLabel,450,340);x.fillStyle="#2b2620";
+ x.font="32px sans-serif";wrapText(x,r.share,450,405,720,42);
  const g=x.createLinearGradient(120,0,780,0);g.addColorStop(0,"#8a6a4a");g.addColorStop(.5,"#d9c9a8");g.addColorStop(1,"#b04030");
  x.fillStyle=g;x.fillRect(120,480,660,22);
  const px=120+Math.max(0,Math.min(1,(total-DATA.minSpeed)/(DATA.maxSpeed-DATA.minSpeed)))*660;
  x.fillStyle="#2b2620";x.fillRect(px-3,462,6,58);
- x.font="26px sans-serif";x.fillText("慢热",140,550);x.fillText("直球",760,550);
+ x.font="26px sans-serif";x.fillText("等时机",150,550);x.fillText("主动开口",740,550);
  x.font="30px sans-serif";x.fillText(r.letter,450,650);
  x.font="26px sans-serif";x.fillStyle="#7a6f5e";
  x.fillText("吵架先开口还是先沉默？测你慢热还是直球",450,1050);
@@ -698,6 +747,12 @@ $("prev").onclick=()=>{if(i>0){i--;render()}};
 $("again").onclick=()=>{ans=[];i=0;save();show("quiz");render()};
 function clearAll(){localStorage.removeItem(KEY);ans=[];i=0;save();show("cover")}
 $("clear").onclick=clearAll;$("clear2").onclick=clearAll;
+$("copyShare").onclick=async()=>{
+ const btn=$("copyShare");
+ try{await navigator.clipboard.writeText(copyText)}
+ catch(e){const ta=document.createElement("textarea");ta.value=copyText;document.body.appendChild(ta);ta.select();try{document.execCommand("copy")}catch(_){}ta.remove()}
+ btn.textContent="已复制，去发给朋友吧";setTimeout(()=>btn.textContent="复制金句和问题",2000);
+};
 $("save").onclick=()=>{const a=document.createElement("a");a.download="慢热还是直球.png";a.href=$("card").toDataURL("image/png");a.click()};
 save();
 </script>
