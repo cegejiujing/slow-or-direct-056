@@ -403,6 +403,31 @@ canvas{width:100%;border:1px solid #d8cbb2;margin:16px 0}
 .hidden{display:none}
 progress{width:100%}
 </style>
+<style id="landscape-compat">
+/* 横屏/桌面兼容 2026-12-15:仅>=900px生效,<=640px手机端不变 */
+@media (min-width:900px){
+.wrap{max-width:1040px;padding:36px 48px 64px}
+h1{font-size:44px;max-width:780px}
+.sub{font-size:16px;max-width:740px}
+#cover .cover{aspect-ratio:21/10}
+#cover .cg-cta{width:min(420px,100%)}
+.meta{max-width:740px}
+.q{font-size:28px;max-width:840px}
+#opts{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:stretch}
+#opts .cg-slip{margin:0;height:100%}
+#quiz .nav{max-width:420px}
+#result .cover{float:right;width:44%;aspect-ratio:3/2;margin:8px 0 20px 32px}
+.rname{font-size:42px}
+.rtag{font-size:18px}
+#result .scale,#result .dial{clear:both;margin-top:40px}
+.rlong,.subtag,.contrast{max-width:840px}
+.pair,.sharebox,.forward{clear:both}
+.dial{width:min(640px,100%);margin-left:auto;margin-right:auto}
+canvas{clear:both;display:block;width:min(520px,100%);margin:20px auto}
+#save{width:min(420px,100%);display:block;margin:0 auto}
+#result .nav{max-width:420px;margin-left:auto;margin-right:auto}
+}
+</style>
 </head>
 <body class="cg-paper">
 <main class="wrap">
